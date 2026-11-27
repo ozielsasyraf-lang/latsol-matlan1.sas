@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paket Soal Matematika Lanjut Kelas XI — Polinomial, Matriks, Trigonometri Segitiga</title>
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --biru:#12305c;--biru2:#2f6fb5;--aksen:#f0a500;
+    --hijau:#12805c;--merah:#c62828;
+    --bg:#eef2f8;--kartu:#ffffff;--teks:#1c2430;--tepi:#d6dfeb;--lembut:#f7f9fc;
+  }
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+       background:var(--bg);color:var(--teks);line-height:1.62;-webkit-text-size-adjust:100%}
+  header{background:linear-gradient(135deg,#0f2748 0%,#2f6fb5 62%,#46a3dd 100%);
+         color:#fff;padding:34px 18px 30px;text-align:center;
+         box-shadow:0 8px 22px rgba(15,39,72,.28)}
+  header h1{margin:0 0 8px;font-size:clamp(1.2rem,3.4vw,1.85rem);letter-spacing:.3px;font-weight:800}
+  header p{margin:0 auto;max-width:720px;opacity:.94;font-size:.92rem}
+  header .pita{display:inline-block;margin-top:12px;background:rgba(255,255,255,.16);
+         border:1px solid rgba(255,255,255,.35);padding:4px 14px;border-radius:999px;
+         font-size:.78rem;letter-spacing:.8px;text-transform:uppercase;font-weight:700}
+  .wrap{max-width:1000px;margin:0 auto;padding:20px 15px 80px}
+
+  .toolbar{position:sticky;top:0;z-index:60;background:rgba(238,242,248,.95);
+           backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+           padding:11px 0;display:flex;flex-wrap:wrap;gap:9px;justify-content:center;
+           border-bottom:1px solid var(--tepi);margin-bottom:18px}
+  .btn{border:0;border-radius:10px;padding:11px 20px;font-size:.92rem;font-weight:700;
+       cursor:pointer;font-family:inherit;transition:transform .16s,box-shadow .16s,filter .16s;
+       box-shadow:0 3px 10px rgba(18,48,92,.16)}
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+  .btn:active{transform:translateY(0)}
+  .btn:focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
+  .btn-cek{background:linear-gradient(135deg,#0f7a58,#1aa978);color:#fff}
+  .btn-bahas{background:linear-gradient(135deg,#12305c,#2f6fb5);color:#fff}
+  .btn-reset{background:#fff;color:#a3231f;border:2px solid #e3b4b2;box-shadow:0 3px 10px rgba(163,35,31,.12)}
+
+  .skor{display:none;background:linear-gradient(135deg,#0f2748,#2f6fb5);color:#fff;
+        border-radius:16px;padding:20px 22px;margin:0 0 20px;
+        box-shadow:0 10px 26px rgba(15,39,72,.3)}
+  .skor.tampil{display:block}
+  .skor .label{font-size:.74rem;letter-spacing:1.6px;text-transform:uppercase;opacity:.85;font-weight:700}
+  .skor-total{font-size:2.6rem;font-weight:800;line-height:1.05}
+  .skor-sub{opacity:.9;font-size:.88rem}
+  .skor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:15px}
+  .skor-item{background:rgba(255,255,255,.14);border-radius:10px;padding:10px 14px;border:1px solid rgba(255,255,255,.18)}
+  .skor-item span{display:block;font-size:.7rem;opacity:.88;letter-spacing:.6px;text-transform:uppercase;font-weight:700}
+  .skor-item strong{font-size:1.1rem}
+
+  .bagian{margin:34px 0 14px;display:flex;align-items:center;gap:12px}
+  .bagian h2{font-size:1.05rem;margin:0;color:var(--biru);letter-spacing:.4px;white-space:nowrap;font-weight:800}
+  .bagian .garis{flex:1;height:3px;background:linear-gradient(90deg,var(--biru2),transparent);border-radius:3px}
+  .bagian .info{font-size:.76rem;color:#5a6b80;white-space:nowrap}
+
+  .soal{background:var(--kartu);border-radius:14px;padding:16px 18px;margin-bottom:14px;
+        box-shadow:0 2px 10px rgba(28,36,48,.07);border:1px solid var(--tepi)}
+  .soal-head{display:flex;align-items:center;gap:10px;margin-bottom:9px;flex-wrap:wrap}
+  .nomor{background:linear-gradient(135deg,#12305c,#2f6fb5);color:#fff;width:30px;height:30px;
+         border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.86rem;flex:0 0 auto}
+  .badge{font-size:.65rem;font-weight:800;letter-spacing:.7px;text-transform:uppercase;
+         padding:3px 10px;border-radius:999px;background:#e3edf9;color:#1b4d8a}
+  .badge.bs{background:#fdf0d5;color:#8a5a00}
+  .badge.esai{background:#e6f5ee;color:#0f6b4c}
+  .soal-teks{margin:0 0 13px;font-size:1rem}
+  .soal-teks b{font-weight:700}
+
+  .opsi{display:grid;gap:9px}
+  .opsi-btn{display:flex;gap:11px;align-items:flex-start;text-align:left;background:var(--lembut);
+            border:2px solid #dde5ef;border-radius:10px;padding:10px 14px;font:inherit;font-size:.95rem;
+            color:inherit;cursor:pointer;transition:.15s;width:100%;line-height:1.55}
+  .opsi-btn:hover{border-color:#8fb6e0;background:#eef5fd}
+  .opsi-btn:focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
+  .opsi-btn[aria-checked="true"]{border-color:var(--biru2);background:#e2efff;
+            box-shadow:0 0 0 3px rgba(47,111,181,.16)}
+  .opsi-btn .huruf{font-weight:800;color:var(--biru2);flex:0 0 auto;min-width:16px}
+
+  .bs{display:flex;gap:10px;flex-wrap:wrap}
+  .bs-btn{flex:1 1 130px;padding:11px 16px;border-radius:10px;border:2px solid #dde5ef;
+          background:var(--lembut);font:inherit;font-weight:700;font-size:.93rem;color:#33475e;
+          cursor:pointer;transition:.15s}
+  .bs-btn:hover{border-color:#8fb6e0}
+  .bs-btn:focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
+  .bs-btn[aria-pressed="true"][data-val="B"]{background:#e6f5ee;border-color:var(--hijau);color:#0b5c42;
+          box-shadow:0 0 0 3px rgba(18,128,92,.15)}
+  .bs-btn[aria-pressed="true"][data-val="S"]{background:#fdeaea;border-color:var(--merah);color:#8e1c1c;
+          box-shadow:0 0 0 3px rgba(198,40,40,.14)}
+
+  textarea{width:100%;min-height:115px;border:2px solid #dde5ef;border-radius:10px;padding:11px 13px;
+           font:inherit;font-size:.94rem;resize:vertical;background:#fbfcfe;color:inherit;line-height:1.55}
+  textarea:focus{outline:none;border-color:var(--biru2);box-shadow:0 0 0 3px rgba(47,111,181,.15)}
+  .petunjuk-esai{font-size:.8rem;color:#5a6b80;margin:0 0 7px;font-style:italic}
+
+  .nilai{display:none;margin-top:11px;font-weight:700;font-size:.88rem;padding:8px 13px;border-radius:8px}
+  .nilai.benar{display:block;background:#e6f5ee;color:#0b5c42;border-left:4px solid var(--hijau)}
+  .nilai.salah{display:block;background:#fdeaea;color:#8e1c1c;border-left:4px solid var(--merah)}
+  .nilai.info{display:block;background:#fdf0d5;color:#7a5200;border-left:4px solid var(--aksen)}
+
+  .pembahasan{display:none;margin-top:12px;background:#f2f7ff;border-left:4px solid var(--biru2);
+              border-radius:0 10px 10px 0;padding:13px 16px;font-size:.91rem}
+  .pembahasan.tampil{display:block;animation:muncul .22s ease}
+  @keyframes muncul{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+  .pembahasan h4{margin:0 0 7px;font-size:.74rem;text-transform:uppercase;letter-spacing:1px;color:var(--biru2);font-weight:800}
+  .pembahasan p{margin:0 0 6px}
+  .pembahasan p:last-child{margin-bottom:0}
+  .pembahasan .kunci{display:inline-block;margin-top:4px;background:#e6f5ee;color:#0b5c42;
+              font-weight:800;padding:4px 12px;border-radius:8px;font-size:.86rem}
+
+  .mat{display:inline-grid;grid-template-columns:auto auto;column-gap:12px;
+       padding:2px 9px;border-left:2px solid #3c4a5c;border-right:2px solid #3c4a5c;
+       border-radius:2px;vertical-align:middle;margin:0 3px}
+  .mat.tiga{grid-template-columns:repeat(3,auto)}
+  .mat i{font-style:normal;text-align:center;line-height:1.45;padding:0 2px}
+
+  .catatan{background:#fff;border:1px dashed #b9c8da;border-radius:12px;padding:14px 17px;
+           font-size:.86rem;color:#3d4d63;margin-bottom:18px}
+  .catatan b{color:var(--biru)}
+
+  footer{text-align:center;font-size:.8rem;color:#6b7c91;padding:26px 16px 40px}
+
+  @media (max-width:520px){
+    .wrap{padding:16px 11px 70px}
+    .soal{padding:14px 14px}
+    .btn{padding:10px 15px;font-size:.86rem}
+    .skor-total{font-size:2.1rem}
+    .bagian h2{font-size:.95rem;white-space:normal}
+    .bagian .info{display:none}
+  }
+  @media print{
+    .toolbar,.btn,footer{display:none}
+    .soal{break-inside:avoid;box-shadow:none}
+    .pembahasan{display:block !important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Paket Soal Matematika Lanjut — Kelas XI</h1>
+  <p>Polinomial &middot; Matriks &middot; Aturan Sinus–Cosinus &middot; Luas Segitiga</p>
+  <div class="pita">30 Butir &nbsp;|&nbsp; Skor Maksimal 100</div>
+</header>
+
+<div class="wrap">
+
+  <div class="toolbar" role="toolbar" aria-label="Panel kendali pengerjaan">
+    <button class="btn btn-cek"   id="btnCek"    type="button">✓ Cek Jawaban</button>
+    <button class="btn btn-bahas" id="btnBahas"  type="button" aria-expanded="false">📖 Tampilkan Pembahasan</button>
+    <button class="btn btn-reset" id="btnReset"  type="button">↺ Reset</button>
+  </div>
+
+  <div class="skor" id="panelSkor" role="status" aria-live="polite">
+    <div class="label">Nilai Akhir (skala 100)</div>
+    <div class="skor-total" id="skorTotal">0</div>
+    <div class="skor-sub" id="skorSub">Belum ada jawaban yang diperiksa.</div>
+    <div class="skor-grid">
+      <div class="skor-item"><span>Pilihan Ganda</span><strong id="skorPG">0 / 30</strong></div>
+      <div class="skor-item"><span>Benar / Salah</span><strong id="skorBS">0 / 10</strong></div>
+      <div class="skor-item"><span>Esai</span><strong id="skorEsai">0 / 30</strong></div>
+      <div class="skor-item"><span>Total Poin</span><strong id="skorPoin">0 / 70</strong></div>
+    </div>
+  </div>
+
+  <div class="catatan">
+    <b>Petunjuk:</b> Kerjakan seluruh soal. PG bernilai <b>2 poin</b>, Benar/Salah <b>1 poin</b>, dan Esai <b>6 poin</b>
+    (total 70 poin, dinormalisasi ke 100). Jawaban tersimpan otomatis di perangkat Anda.
+  </div>
+
+  <!-- ==================== BAGIAN I : PILIHAN GANDA ==================== -->
+  <div class="bagian"><h2>Bagian I — Pilihan Ganda</h2><span class="garis"></span><span class="info">15 soal &middot; 2 poin/soal</span></div>
+
+  <!-- PG 1 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">1</span><span class="badge">Polinomial</span></div>
+    <p class="soal-teks">Suku banyak <b>P(x) = x³ − 4x² + ax + 6</b> habis dibagi oleh <b>(x − 3)</b>. Nilai <b>a</b> adalah …</p>
+    <div class="opsi" role="radiogroup" aria-label="Soal 1">
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="1" data-opsi="A"><span class="huruf">A</span><span>−1</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="1" data-opsi="B"><span class="huruf">B</span><span>0</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="1" data-opsi="C"><span class="huruf">C</span><span>1</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="1" data-opsi="D"><span class="huruf">D</span><span>2</span></button>
+    </div>
+    <div class="nilai" id="hasil-pg-1"></div>
+    <div class="pembahasan" id="bahas-pg-1">
+      <h4>Pembahasan</h4>
+      <p>Karena (x − 3) adalah faktor, maka menurut teorema faktor berlaku P(3) = 0.</p>
+      <p>P(3) = (3)³ − 4(3)² + a(3) + 6 = 27 − 36 + 3a + 6 = 3a − 3.</p>
+      <p>3a − 3 = 0 ⟹ <b>a = 1</b>.</p>
+      <p class="kunci">Kunci: C</p>
+    </div>
+  </div>
+
+  <!-- PG 2 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">2</span><span class="badge">Polinomial</span></div>
+    <p class="soal-teks">Sisa pembagian suku banyak <b>P(x) = 2x³ + x² − 7x + 5</b> oleh <b>(2x − 1)</b> adalah …</p>
+    <div class="opsi" role="radiogroup" aria-label="Soal 2">
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="2" data-opsi="A"><span class="huruf">A</span><span>2</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="2" data-opsi="B"><span class="huruf">B</span><span>−2</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="2" data-opsi="C"><span class="huruf">C</span><span>1</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="2" data-opsi="D"><span class="huruf">D</span><span>3</span></button>
+    </div>
+    <div class="nilai" id="hasil-pg-2"></div>
+    <div class="pembahasan" id="bahas-pg-2">
+      <h4>Pembahasan</h4>
+      <p>Pembagi 2x − 1 = 0 ⟹ x = ½. Menurut teorema sisa, sisa = P(½).</p>
+      <p>P(½) = 2(⅛) + (¼) − 7(½) + 5 = ¼ + ¼ − 3½ + 5 = ½ + 1½ = <b>2</b>.</p>
+      <p>Kesalahan umum: mensubstitusikan x = 1 (lupa membagi dua akar pembagi) sehingga diperoleh 1.</p>
+      <p class="kunci">Kunci: A</p>
+    </div>
+  </div>
+
+  <!-- PG 3 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">3</span><span class="badge">Polinomial</span></div>
+    <p class="soal-teks">Akar-akar persamaan <b>x³ − 6x² + 11x − 6 = 0</b> adalah x₁, x₂, dan x₃. Nilai <b>x₁² + x₂² + x₃²</b> adalah …</p>
+    <div class="opsi" role="radiogroup" aria-label="Soal 3">
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="3" data-opsi="A"><span class="huruf">A</span><span>11</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="3" data-opsi="B"><span class="huruf">B</span><span>22</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="3" data-opsi="C"><span class="huruf">C</span><span>36</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="3" data-opsi="D"><span class="huruf">D</span><span>14</span></button>
+    </div>
+    <div class="nilai" id="hasil-pg-3"></div>
+    <div class="pembahasan" id="bahas-pg-3">
+      <h4>Pembahasan</h4>
+      <p>Menurut rumus Vieta: x₁ + x₂ + x₃ = 6 dan x₁x₂ + x₁x₃ + x₂x₃ = 11.</p>
+      <p>x₁² + x₂² + x₃² = (x₁ + x₂ + x₃)² − 2(x₁x₂ + x₁x₃ + x₂x₃) = 6² − 2(11) = 36 − 22 = <b>14</b>.</p>
+      <p>Opsi 36 adalah jebakan bagi siswa yang lupa mengurangkan 2 kali jumlah hasil kali akar.</p>
+      <p class="kunci">Kunci: D</p>
+    </div>
+  </div>
+
+  <!-- PG 4 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">4</span><span class="badge">Polinomial</span></div>
+    <p class="soal-teks">Hasil bagi suku banyak <b>P(x) = x³ − 3x² + 4x − 5</b> oleh <b>(x − 1)</b> adalah …</p>
+    <div class="opsi" role="radiogroup" aria-label="Soal 4">
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="4" data-opsi="A"><span class="huruf">A</span><span>x² − 2x + 2</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="4" data-opsi="B"><span class="huruf">B</span><span>x² + 2x + 2</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="4" data-opsi="C"><span class="huruf">C</span><span>x² − 2x − 2</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="4" data-opsi="D"><span class="huruf">D</span><span>x² − 4x + 2</span></button>
+    </div>
+    <div class="nilai" id="hasil-pg-4"></div>
+    <div class="pembahasan" id="bahas-pg-4">
+      <h4>Pembahasan (Cara Horner)</h4>
+      <p>Koefisien: 1, −3, 4, −5 dibagi oleh x = 1.</p>
+      <p>Turunkan 1 → kalikan 1 → −3 + 1 = −2 → kalikan −2 → 4 + (−2) = 2 → kalikan 2 → −5 + 2 = −3.</p>
+      <p>Hasil bagi: <b>x² − 2x + 2</b> dengan sisa −3.</p>
+      <p class="kunci">Kunci: A</p>
+    </div>
+  </div>
+
+  <!-- PG 5 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">5</span><span class="badge">Matriks</span></div>
+    <p class="soal-teks">Diketahui matriks
+      <span class="mat tiga"><i>2</i><i>1</i><i>0</i><i>1</i><i>3</i><i>1</i><i>0</i><i>1</i><i>2</i></span>.
+      Determinan matriks M adalah …</p>
+    <div class="opsi" role="radiogroup" aria-label="Soal 5">
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="5" data-opsi="A"><span class="huruf">A</span><span>6</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="5" data-opsi="B"><span class="huruf">B</span><span>8</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="5" data-opsi="C"><span class="huruf">C</span><span>10</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="5" data-opsi="D"><span class="huruf">D</span><span>4</span></button>
+    </div>
+    <div class="nilai" id="hasil-pg-5"></div>
+    <div class="pembahasan" id="bahas-pg-5">
+      <h4>Pembahasan (Ekspansi Baris Pertama)</h4>
+      <p>det M = 2·(3·2 − 1·1) − 1·(1·2 − 1·0) + 0·(1·1 − 3·0)</p>
+      <p>det M = 2(5) − 1(2) + 0 = 10 − 2 = <b>8</b>.</p>
+      <p>Opsi 10 muncul bila tanda suku kedua salah (dijumlahkan, bukan dikurangkan).</p>
+      <p class="kunci">Kunci: B</p>
+    </div>
+  </div>
+
+  <!-- PG 6 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">6</span><span class="badge">Matriks</span></div>
+    <p class="soal-teks">Invers dari matriks A =
+      <span class="mat"><i>5</i><i>2</i><i>3</i><i>1</i></span> adalah A⁻¹ = …</p>
+    <div class="opsi" role="radiogroup" aria-label="Soal 6">
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="6" data-opsi="A"><span class="huruf">A</span><span class="mat"><i>1</i><i>−2</i><i>−3</i><i>5</i></span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="6" data-opsi="B"><span class="huruf">B</span><span class="mat"><i>−1</i><i>−2</i><i>3</i><i>5</i></span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="6" data-opsi="C"><span class="huruf">C</span><span class="mat"><i>−1</i><i>2</i><i>3</i><i>−5</i></span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="6" data-opsi="D"><span class="huruf">D</span><span class="mat"><i>5</i><i>−2</i><i>−3</i><i>1</i></span></button>
+    </div>
+    <div class="nilai" id="hasil-pg-6"></div>
+    <div class="pembahasan" id="bahas-pg-6">
+      <h4>Pembahasan</h4>
+      <p>det A = (5)(1) − (2)(3) = 5 − 6 = −1.</p>
+      <p>A⁻¹ = (1/det A) · <span class="mat"><i>1</i><i>−2</i><i>−3</i><i>5</i></span> = (−1) · <span class="mat"><i>1</i><i>−2</i><i>−3</i><i>5</i></span> = <span class="mat"><i>−1</i><i>2</i><i>3</i><i>−5</i></span>.</p>
+      <p>Opsi A adalah jebakan bagi siswa yang lupa membagi dengan determinan (determinan dianggap 1).</p>
+      <p class="kunci">Kunci: C</p>
+    </div>
+  </div>
+
+  <!-- PG 7 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">7</span><span class="badge">Matriks</span></div>
+    <p class="soal-teks">Penyelesaian sistem persamaan <b>3x + 2y = 16</b> dan <b>2x − y = 6</b> adalah (x, y) = …</p>
+    <div class="opsi" role="radiogroup" aria-label="Soal 7">
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="7" data-opsi="A"><span class="huruf">A</span><span>(2, 4)</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="7" data-opsi="B"><span class="huruf">B</span><span>(−4, 2)</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="7" data-opsi="C"><span class="huruf">C</span><span>(4, −2)</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="7" data-opsi="D"><span class="huruf">D</span><span>(4, 2)</span></button>
+    </div>
+    <div class="nilai" id="hasil-pg-7"></div>
+    <div class="pembahasan" id="bahas-pg-7">
+      <h4>Pembahasan</h4>
+      <p>Dari 2x − y = 6 diperoleh y = 2x − 6.</p>
+      <p>Substitusi: 3x + 2(2x − 6) = 16 ⟹ 3x + 4x − 12 = 16 ⟹ 7x = 28 ⟹ x = 4.</p>
+      <p>y = 2(4) − 6 = 2. Jadi (x, y) = <b>(4, 2)</b>.</p>
+      <p>Opsi A merupakan jebakan tertukar antara nilai x dan y.</p>
+      <p class="kunci">Kunci: D</p>
+    </div>
+  </div>
+
+  <!-- PG 8 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">8</span><span class="badge">Matriks</span></div>
+    <p class="soal-teks">Diketahui matriks A berordo 2 × 2 dengan det(A) = 3. Nilai <b>det(2A)</b> adalah …</p>
+    <div class="opsi" role="radiogroup" aria-label="Soal 8">
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="8" data-opsi="A"><span class="huruf">A</span><span>6</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="8" data-opsi="B"><span class="huruf">B</span><span>12</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="8" data-opsi="C"><span class="huruf">C</span><span>3</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="8" data-opsi="D"><span class="huruf">D</span><span>24</span></button>
+    </div>
+    <div class="nilai" id="hasil-pg-8"></div>
+    <div class="pembahasan" id="bahas-pg-8">
+      <h4>Pembahasan</h4>
+      <p>Sifat determinan: det(kA) = k<sup>n</sup> · det(A) untuk matriks berordo n × n.</p>
+      <p>det(2A) = 2² · det(A) = 4 · 3 = <b>12</b>.</p>
+      <p>Opsi 6 muncul jika siswa keliru menganggap det(2A) = 2 · det(A).</p>
+      <p class="kunci">Kunci: B</p>
+    </div>
+  </div>
+
+  <!-- PG 9 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">9</span><span class="badge">Aturan Sinus</span></div>
+    <p class="soal-teks">Pada segitiga ABC diketahui ∠A = 30°, ∠B = 45°, dan panjang BC = 6 cm. Panjang AC adalah …</p>
+    <div class="opsi" role="radiogroup" aria-label="Soal 9">
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="9" data-opsi="A"><span class="huruf">A</span><span>6√2 cm</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="9" data-opsi="B"><span class="huruf">B</span><span>3√2 cm</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="9" data-opsi="C"><span class="huruf">C</span><span>6√3 cm</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="9" data-opsi="D"><span class="huruf">D</span><span>12√2 cm</span></button>
+    </div>
+    <div class="nilai" id="hasil-pg-9"></div>
+    <div class="pembahasan" id="bahas-pg-9">
+      <h4>Pembahasan</h4>
+      <p>BC = a = 6 (di depan ∠A) dan AC = b (di depan ∠B).</p>
+      <p>Aturan sinus: b / sin B = a / sin A ⟹ b = a · sin B / sin A = 6 · sin 45° / sin 30°.</p>
+      <p>b = 6 · (½√2) / (½) = 6√2 cm.</p>
+      <p class="kunci">Kunci: A</p>
+    </div>
+  </div>
+
+  <!-- PG 10 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">10</span><span class="badge">Aturan Cosinus</span></div>
+    <p class="soal-teks">Pada segitiga ABC diketahui AB = 7 cm, AC = 15 cm, dan ∠A = 60°. Panjang BC adalah …</p>
+    <div class="opsi" role="radiogroup" aria-label="Soal 10">
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="10" data-opsi="A"><span class="huruf">A</span><span>12 cm</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="10" data-opsi="B"><span class="huruf">B</span><span>8 cm</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="10" data-opsi="C"><span class="huruf">C</span><span>13 cm</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="10" data-opsi="D"><span class="huruf">D</span><span>15 cm</span></button>
+    </div>
+    <div class="nilai" id="hasil-pg-10"></div>
+    <div class="pembahasan" id="bahas-pg-10">
+      <h4>Pembahasan</h4>
+      <p>BC² = AB² + AC² − 2·AB·AC·cos A</p>
+      <p>BC² = 7² + 15² − 2(7)(15)(½) = 49 + 225 − 105 = 169.</p>
+      <p>BC = √169 = <b>13 cm</b>.</p>
+      <p>Opsi 8 muncul jika tanda pada suku cosinus dianggap positif (49 + 225 − 210 = 64).</p>
+      <p class="kunci">Kunci: C</p>
+    </div>
+  </div>
+
+  <!-- PG 11 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">11</span><span class="badge">Sudut Ganda</span></div>
+    <p class="soal-teks">Pada segitiga ABC yang siku-siku di C diketahui sin A = 3/5. Nilai <b>cos 2A</b> adalah …</p>
+    <div class="opsi" role="radiogroup" aria-label="Soal 11">
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="11" data-opsi="A"><span class="huruf">A</span><span>−7/25</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="11" data-opsi="B"><span class="huruf">B</span><span>18/25</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="11" data-opsi="C"><span class="huruf">C</span><span>24/25</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="11" data-opsi="D"><span class="huruf">D</span><span>7/25</span></button>
+    </div>
+    <div class="nilai" id="hasil-pg-11"></div>
+    <div class="pembahasan" id="bahas-pg-11">
+      <h4>Pembahasan</h4>
+      <p>Rumus sudut ganda: cos 2A = 1 − 2 sin²A.</p>
+      <p>cos 2A = 1 − 2(3/5)² = 1 − 2(9/25) = 1 − 18/25 = <b>7/25</b>.</p>
+      <p>Opsi C (24/25) adalah nilai sin 2A, bukan cos 2A — jebakan rumus tertukar.</p>
+      <p class="kunci">Kunci: D</p>
+    </div>
+  </div>
+
+  <!-- PG 12 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">12</span><span class="badge">Aturan Cosinus</span></div>
+    <p class="soal-teks">Segitiga ABC memiliki panjang sisi a = 7, b = 8, dan c = 13. Besar sudut terbesar segitiga tersebut adalah …</p>
+    <div class="opsi" role="radiogroup" aria-label="Soal 12">
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="12" data-opsi="A"><span class="huruf">A</span><span>120°</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="12" data-opsi="B"><span class="huruf">B</span><span>90°</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="12" data-opsi="C"><span class="huruf">C</span><span>135°</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="12" data-opsi="D"><span class="huruf">D</span><span>150°</span></button>
+    </div>
+    <div class="nilai" id="hasil-pg-12"></div>
+    <div class="pembahasan" id="bahas-pg-12">
+      <h4>Pembahasan</h4>
+      <p>Sudut terbesar menghadap sisi terpanjang, yaitu c = 13. Misalkan sudut itu C.</p>
+      <p>cos C = (a² + b² − c²) / (2ab) = (49 + 64 − 169) / (2·7·8) = (−56) / 112 = −½.</p>
+      <p>cos C = −½ ⟹ C = <b>120°</b>.</p>
+      <p>Opsi 60° muncul bila siswa mengabaikan tanda negatif hasil bagi.</p>
+      <p class="kunci">Kunci: A</p>
+    </div>
+  </div>
+
+  <!-- PG 13 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">13</span><span class="badge">Luas Segitiga</span></div>
+    <p class="soal-teks">Suatu segitiga memiliki dua sisi yang panjangnya 6 cm dan 8 cm dengan sudut apit 30°. Luas segitiga tersebut adalah …</p>
+    <div class="opsi" role="radiogroup" aria-label="Soal 13">
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="13" data-opsi="A"><span class="huruf">A</span><span>24 cm²</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="13" data-opsi="B"><span class="huruf">B</span><span>12 cm²</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="13" data-opsi="C"><span class="huruf">C</span><span>6 cm²</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="13" data-opsi="D"><span class="huruf">D</span><span>12√3 cm²</span></button>
+    </div>
+    <div class="nilai" id="hasil-pg-13"></div>
+    <div class="pembahasan" id="bahas-pg-13">
+      <h4>Pembahasan</h4>
+      <p>L = ½ · a · b · sin C = ½ · 6 · 8 · sin 30° = 24 · ½ = <b>12 cm²</b>.</p>
+      <p>Opsi 24 muncul bila siswa lupa faktor ½.</p>
+      <p class="kunci">Kunci: B</p>
+    </div>
+  </div>
+
+  <!-- PG 14 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">14</span><span class="badge">Luas Segitiga</span></div>
+    <p class="soal-teks">Luas segitiga dengan panjang sisi 10 cm, 10 cm, dan 12 cm adalah …</p>
+    <div class="opsi" role="radiogroup" aria-label="Soal 14">
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="14" data-opsi="A"><span class="huruf">A</span><span>24 cm²</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="14" data-opsi="B"><span class="huruf">B</span><span>36 cm²</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="14" data-opsi="C"><span class="huruf">C</span><span>48 cm²</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="14" data-opsi="D"><span class="huruf">D</span><span>60 cm²</span></button>
+    </div>
+    <div class="nilai" id="hasil-pg-14"></div>
+    <div class="pembahasan" id="bahas-pg-14">
+      <h4>Pembahasan (Rumus Heron)</h4>
+      <p>s = ½(10 + 10 + 12) = 16.</p>
+      <p>L = √(s(s−a)(s−b)(s−c)) = √(16 · 6 · 6 · 4) = √2304 = <b>48 cm²</b>.</p>
+      <p>Opsi 60 muncul bila siswa keliru menghitung s = 15 atau salah satu faktor s − a.</p>
+      <p class="kunci">Kunci: C</p>
+    </div>
+  </div>
+
+  <!-- PG 15 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">15</span><span class="badge">Lingkaran Dalam</span></div>
+    <p class="soal-teks">Segitiga dengan panjang sisi 13 cm, 14 cm, dan 15 cm memiliki jari-jari lingkaran dalam sebesar …</p>
+    <div class="opsi" role="radiogroup" aria-label="Soal 15">
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="15" data-opsi="A"><span class="huruf">A</span><span>2 cm</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="15" data-opsi="B"><span class="huruf">B</span><span>6 cm</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="15" data-opsi="C"><span class="huruf">C</span><span>8 cm</span></button>
+      <button class="opsi-btn" type="button" role="radio" aria-checked="false" data-id="15" data-opsi="D"><span class="huruf">D</span><span>4 cm</span></button>
+    </div>
+    <div class="nilai" id="hasil-pg-15"></div>
+    <div class="pembahasan" id="bahas-pg-15">
+      <h4>Pembahasan</h4>
+      <p>s = ½(13 + 14 + 15) = 21.</p>
+      <p>L = √(21 · 8 · 7 · 6) = √7056 = 84 cm².</p>
+      <p>Jari-jari lingkaran dalam: r = L / s = 84 / 21 = <b>4 cm</b>.</p>
+      <p>Opsi 8 muncul bila siswa memakai rumus R = abc/(4L) yang menghasilkan 8,125 lalu dibulatkan keliru.</p>
+      <p class="kunci">Kunci: D</p>
+    </div>
+  </div>
+
+  <!-- ==================== BAGIAN II : BENAR / SALAH ==================== -->
+  <div class="bagian"><h2>Bagian II — Benar / Salah</h2><span class="garis"></span><span class="info">10 soal &middot; 1 poin/soal</span></div>
+
+  <!-- BS 1 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">1</span><span class="badge bs">Polinomial</span></div>
+    <p class="soal-teks">Sisa pembagian suku banyak <b>x³ − 2x² + 3x − 4</b> oleh <b>(x − 1)</b> adalah <b>−2</b>.</p>
+    <div class="bs" role="group" aria-label="Soal benar salah 1">
+      <button class="bs-btn" type="button" aria-pressed="false" data-id="1" data-val="B">BENAR</button>
+      <button class="bs-btn" type="button" aria-pressed="false" data-id="1" data-val="S">SALAH</button>
+    </div>
+    <div class="nilai" id="hasil-bs-1"></div>
+    <div class="pembahasan" id="bahas-bs-1">
+      <h4>Pembahasan</h4>
+      <p>Menurut teorema sisa, sisa = P(1) = 1 − 2 + 3 − 4 = −2.</p>
+      <p>Pernyataan sesuai dengan hasil hitung, sehingga <b>BENAR</b>.</p>
+      <p class="kunci">Kunci: BENAR</p>
+    </div>
+  </div>
+
+  <!-- BS 2 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">2</span><span class="badge bs">Polinomial</span></div>
+    <p class="soal-teks">Hasil bagi suatu suku banyak berderajat 5 yang dibagi oleh suku banyak berderajat 2 <b>selalu berderajat 2</b>.</p>
+    <div class="bs" role="group" aria-label="Soal benar salah 2">
+      <button class="bs-btn" type="button" aria-pressed="false" data-id="2" data-val="B">BENAR</button>
+      <button class="bs-btn" type="button" aria-pressed="false" data-id="2" data-val="S">SALAH</button>
+    </div>
+    <div class="nilai" id="hasil-bs-2"></div>
+    <div class="pembahasan" id="bahas-bs-2">
+      <h4>Pembahasan</h4>
+      <p>Jika P(x) berderajat m dibagi D(x) berderajat n (m ≥ n), maka hasil bagi berderajat m − n dan sisa berderajat paling tinggi n − 1.</p>
+      <p>Di sini hasil bagi berderajat 5 − 2 = <b>3</b>, bukan 2. Jadi pernyataan <b>SALAH</b>.</p>
+      <p class="kunci">Kunci: SALAH</p>
+    </div>
+  </div>
+
+  <!-- BS 3 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">3</span><span class="badge bs">Polinomial</span></div>
+    <p class="soal-teks">Jika x₁, x₂, dan x₃ adalah akar-akar persamaan <b>x³ + 2x² − 5x − 6 = 0</b>, maka <b>x₁ · x₂ · x₃ = 6</b>.</p>
+    <div class="bs" role="group" aria-label="Soal benar salah 3">
+      <button class="bs-btn" type="button" aria-pressed="false" data-id="3" data-val="B">BENAR</button>
+      <button class="bs-btn" type="button" aria-pressed="false" data-id="3" data-val="S">SALAH</button>
+    </div>
+    <div class="nilai" id="hasil-bs-3"></div>
+    <div class="pembahasan" id="bahas-bs-3">
+      <h4>Pembahasan</h4>
+      <p>Untuk ax³ + bx² + cx + d = 0 berlaku x₁x₂x₃ = −d/a.</p>
+      <p>Di sini a = 1 dan d = −6, sehingga x₁x₂x₃ = −(−6)/1 = 6. Jadi <b>BENAR</b>.</p>
+      <p class="kunci">Kunci: BENAR</p>
+    </div>
+  </div>
+
+  <!-- BS 4 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">4</span><span class="badge bs">Matriks</span></div>
+    <p class="soal-teks">Untuk setiap matriks persegi A dan B berordo sama berlaku <b>(A + B)² = A² + 2AB + B²</b>.</p>
+    <div class="bs" role="group" aria-label="Soal benar salah 4">
+      <button class="bs-btn" type="button" aria-pressed="false" data-id="4" data-val="B">BENAR</button>
+      <button class="bs-btn" type="button" aria-pressed="false" data-id="4" data-val="S">SALAH</button>
+    </div>
+    <div class="nilai" id="hasil-bs-4"></div>
+    <div class="pembahasan" id="bahas-bs-4">
+      <h4>Pembahasan</h4>
+      <p>(A + B)² = A² + AB + BA + B². Karena pada umumnya AB ≠ BA, maka AB + BA ≠ 2AB.</p>
+      <p>Identitas tersebut hanya berlaku jika A dan B komutatif (AB = BA). Jadi pernyataan <b>SALAH</b>.</p>
+      <p class="kunci">Kunci: SALAH</p>
+    </div>
+  </div>
+
+  <!-- BS 5 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">5</span><span class="badge bs">Matriks</span></div>
+    <p class="soal-teks">Jika A dan B matriks berordo 2 × 2 dengan <b>det(A) = 4</b> dan <b>det(B) = 2</b>, maka <b>det(AB) = 8</b>.</p>
+    <div class="bs" role="group" aria-label="Soal benar salah 5">
+      <button class="bs-btn" type="button" aria-pressed="false" data-id="5" data-val="B">BENAR</button>
+      <button class="bs-btn" type="button" aria-pressed="false" data-id="5" data-val="S">SALAH</button>
+    </div>
+    <div class="nilai" id="hasil-bs-5"></div>
+    <div class="pembahasan" id="bahas-bs-5">
+      <h4>Pembahasan</h4>
+      <p>Sifat determinan: det(AB) = det(A) · det(B) = 4 · 2 = 8. Jadi <b>BENAR</b>.</p>
+      <p class="kunci">Kunci: BENAR</p>
+    </div>
+  </div>
+
+  <!-- BS 6 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">6</span><span class="badge bs">Matriks</span></div>
+    <p class="soal-teks"><b>Setiap</b> matriks persegi memiliki matriks invers.</p>
+    <div class="bs" role="group" aria-label="Soal benar salah 6">
+      <button class="bs-btn" type="button" aria-pressed="false" data-id="6" data-val="B">BENAR</button>
+      <button class="bs-btn" type="button" aria-pressed="false" data-id="6" data-val="S">SALAH</button>
+    </div>
+    <div class="nilai" id="hasil-bs-6"></div>
+    <div class="pembahasan" id="bahas-bs-6">
+      <h4>Pembahasan</h4>
+      <p>Matriks persegi hanya memiliki invers jika determinannya tidak nol (matriks nonsingular).</p>
+      <p>Matriks singular (det = 0), misalnya <span class="mat"><i>1</i><i>2</i><i>2</i><i>4</i></span>, tidak memiliki invers. Jadi <b>SALAH</b>.</p>
+      <p class="kunci">Kunci: SALAH</p>
+    </div>
+  </div>
+
+  <!-- BS 7 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">7</span><span class="badge bs">Aturan Sinus</span></div>
+    <p class="soal-teks">Pada segitiga ABC berlaku perbandingan <b>a : b = sin A : sin B</b>.</p>
+    <div class="bs" role="group" aria-label="Soal benar salah 7">
+      <button class="bs-btn" type="button" aria-pressed="false" data-id="7" data-val="B">BENAR</button>
+      <button class="bs-btn" type="button" aria-pressed="false" data-id="7" data-val="S">SALAH</button>
+    </div>
+    <div class="nilai" id="hasil-bs-7"></div>
+    <div class="pembahasan" id="bahas-bs-7">
+      <h4>Pembahasan</h4>
+      <p>Aturan sinus menyatakan a/sin A = b/sin B = c/sin C = 2R, sehingga a : b = sin A : sin B. Jadi <b>BENAR</b>.</p>
+      <p class="kunci">Kunci: BENAR</p>
+    </div>
+  </div>
+
+  <!-- BS 8 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">8</span><span class="badge bs">Aturan Cosinus</span></div>
+    <p class="soal-teks">Pada segitiga ABC berlaku <b>c² = a² + b² + 2ab · cos C</b>.</p>
+    <div class="bs" role="group" aria-label="Soal benar salah 8">
+      <button class="bs-btn" type="button" aria-pressed="false" data-id="8" data-val="B">BENAR</button>
+      <button class="bs-btn" type="button" aria-pressed="false" data-id="8" data-val="S">SALAH</button>
+    </div>
+    <div class="nilai" id="hasil-bs-8"></div>
+    <div class="pembahasan" id="bahas-bs-8">
+      <h4>Pembahasan</h4>
+      <p>Aturan cosinus yang benar adalah c² = a² + b² − 2ab · cos C (tanda <b>minus</b>, bukan plus).</p>
+      <p>Jadi pernyataan <b>SALAH</b>. Jika cos C negatif (C tumpul), suku tersebut memang menjadi positif — tetapi rumus bakunya tetap minus.</p>
+      <p class="kunci">Kunci: SALAH</p>
+    </div>
+  </div>
+
+  <!-- BS 9 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">9</span><span class="badge bs">Luas Segitiga</span></div>
+    <p class="soal-teks">Luas segitiga yang memiliki sisi 4 cm dan 6 cm dengan sudut apit 30° adalah <b>6 cm²</b>.</p>
+    <div class="bs" role="group" aria-label="Soal benar salah 9">
+      <button class="bs-btn" type="button" aria-pressed="false" data-id="9" data-val="B">BENAR</button>
+      <button class="bs-btn" type="button" aria-pressed="false" data-id="9" data-val="S">SALAH</button>
+    </div>
+    <div class="nilai" id="hasil-bs-9"></div>
+    <div class="pembahasan" id="bahas-bs-9">
+      <h4>Pembahasan</h4>
+      <p>L = ½ · 4 · 6 · sin 30° = 12 · ½ = 6 cm². Jadi <b>BENAR</b>.</p>
+      <p class="kunci">Kunci: BENAR</p>
+    </div>
+  </div>
+
+  <!-- BS 10 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">10</span><span class="badge bs">Lingkaran Luar</span></div>
+    <p class="soal-teks">Jari-jari lingkaran luar segitiga dapat ditentukan dengan rumus <b>R = L / s</b>, dengan s = ½ keliling segitiga.</p>
+    <div class="bs" role="group" aria-label="Soal benar salah 10">
+      <button class="bs-btn" type="button" aria-pressed="false" data-id="10" data-val="B">BENAR</button>
+      <button class="bs-btn" type="button" aria-pressed="false" data-id="10" data-val="S">SALAH</button>
+    </div>
+    <div class="nilai" id="hasil-bs-10"></div>
+    <div class="pembahasan" id="bahas-bs-10">
+      <h4>Pembahasan</h4>
+      <p>Rumus r = L / s adalah rumus jari-jari lingkaran <b>dalam</b>, bukan lingkaran luar.</p>
+      <p>Jari-jari lingkaran luar dirumuskan R = abc / (4L). Jadi pernyataan <b>SALAH</b>.</p>
+      <p class="kunci">Kunci: SALAH</p>
+    </div>
+  </div>
+
+  <!-- ==================== BAGIAN III : ESAI ==================== -->
+  <div class="bagian"><h2>Bagian III — Esai HOTS</h2><span class="garis"></span><span class="info">5 soal &middot; 6 poin/soal</span></div>
+
+  <!-- ESAI 1 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">1</span><span class="badge esai">Polinomial</span></div>
+    <p class="soal-teks">Suku banyak <b>P(x) = x³ + ax² + bx − 6</b> memiliki faktor <b>(x − 1)</b> dan <b>(x + 2)</b>.
+      Tentukan nilai <b>a · b</b>.</p>
+    <p class="petunjuk-esai">Tuliskan jawaban akhir berupa bilangan bulat, misalnya: 12</p>
+    <textarea data-id="1" aria-label="Jawaban esai soal 1" placeholder="Tulis langkah pengerjaan dan jawaban akhir di sini…"></textarea>
+    <div class="nilai" id="hasil-esai-1"></div>
+    <div class="pembahasan" id="bahas-esai-1">
+      <h4>Pembahasan</h4>
+      <p>Karena (x − 1) faktor, maka P(1) = 0: 1 + a + b − 6 = 0 ⟹ a + b = 5 … (i)</p>
+      <p>Karena (x + 2) faktor, maka P(−2) = 0: (−8) + 4a − 2b − 6 = 0 ⟹ 4a − 2b = 14 ⟹ 2a − b = 7 … (ii)</p>
+      <p>Eliminasi (i) dan (ii): (a + b) + (2a − b) = 5 + 7 ⟹ 3a = 12 ⟹ a = 4, sehingga b = 1.</p>
+      <p>Nilai a · b = 4 · 1 = <b>4</b>.</p>
+      <p class="kunci">Jawaban: 4</p>
+    </div>
+  </div>
+
+  <!-- ESAI 2 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">2</span><span class="badge esai">Matriks</span></div>
+    <p class="soal-teks">Diketahui matriks A = <span class="mat"><i>4</i><i>3</i><i>2</i><i>1</i></span> dan
+      B = <span class="mat"><i>2</i><i>0</i><i>1</i><i>3</i></span>. Matriks X berordo 2 × 2 memenuhi
+      <b>AX = B</b>. Tentukan nilai <b>det(X)</b>.</p>
+    <p class="petunjuk-esai">Tuliskan jawaban akhir berupa bilangan bulat (boleh negatif), misalnya: -5</p>
+    <textarea data-id="2" aria-label="Jawaban esai soal 2" placeholder="Tulis langkah pengerjaan dan jawaban akhir di sini…"></textarea>
+    <div class="nilai" id="hasil-esai-2"></div>
+    <div class="pembahasan" id="bahas-esai-2">
+      <h4>Pembahasan</h4>
+      <p>Dari AX = B, ambil determinan kedua ruas: det(A) · det(X) = det(B).</p>
+      <p>det(A) = (4)(1) − (3)(2) = 4 − 6 = −2.</p>
+      <p>det(B) = (2)(3) − (0)(1) = 6.</p>
+      <p>Maka det(X) = det(B) / det(A) = 6 / (−2) = <b>−3</b>.</p>
+      <p class="kunci">Jawaban: −3</p>
+    </div>
+  </div>
+
+  <!-- ESAI 3 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">3</span><span class="badge esai">Aturan Cosinus</span></div>
+    <p class="soal-teks">Rute perjalanan Ali membentuk lintasan P → Q → R. Jarak P ke Q adalah <b>6 km</b> dan jarak Q ke R adalah <b>10 km</b>.
+      Jika besar sudut <b>∠PQR = 120°</b>, tentukan jarak lurus (terdekat) dari titik P ke titik R.</p>
+    <p class="petunjuk-esai">Tuliskan jawaban akhir berupa bilangan bulat dalam km, misalnya: 8</p>
+    <textarea data-id="3" aria-label="Jawaban esai soal 3" placeholder="Tulis langkah pengerjaan dan jawaban akhir di sini…"></textarea>
+    <div class="nilai" id="hasil-esai-3"></div>
+    <div class="pembahasan" id="bahas-esai-3">
+      <h4>Pembahasan</h4>
+      <p>Pada segitiga PQR, sisi QP = 6, QR = 10, dan sudut apit di Q = 120°. Gunakan aturan cosinus.</p>
+      <p>PR² = QP² + QR² − 2 · QP · QR · cos 120°</p>
+      <p>PR² = 36 + 100 − 2(6)(10)(−½) = 136 + 60 = 196.</p>
+      <p>PR = √196 = <b>14 km</b>.</p>
+      <p class="kunci">Jawaban: 14</p>
+    </div>
+  </div>
+
+  <!-- ESAI 4 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">4</span><span class="badge esai">Luas &amp; Lingkaran Dalam</span></div>
+    <p class="soal-teks">Sebuah taman berbentuk segitiga dengan panjang sisi <b>20 m</b>, <b>21 m</b>, dan <b>29 m</b>.
+      Di dalam taman akan dibuat kolam berbentuk lingkaran yang menyinggung ketiga sisi taman.
+      Tentukan jari-jari kolam tersebut.</p>
+    <p class="petunjuk-esai">Tuliskan jawaban akhir berupa bilangan bulat dalam meter, misalnya: 5</p>
+    <textarea data-id="4" aria-label="Jawaban esai soal 4" placeholder="Tulis langkah pengerjaan dan jawaban akhir di sini…"></textarea>
+    <div class="nilai" id="hasil-esai-4"></div>
+    <div class="pembahasan" id="bahas-esai-4">
+      <h4>Pembahasan</h4>
+      <p>Kolam yang menyinggung ketiga sisi adalah lingkaran dalam, sehingga jari-jarinya r = L / s.</p>
+      <p>s = ½(20 + 21 + 29) = 35.</p>
+      <p>L = √(35 · (35−20) · (35−21) · (35−29)) = √(35 · 15 · 14 · 6) = √44100 = 210 m².</p>
+      <p>r = 210 / 35 = <b>6 m</b>.</p>
+      <p class="kunci">Jawaban: 6</p>
+    </div>
+  </div>
+
+  <!-- ESAI 5 -->
+  <div class="soal">
+    <div class="soal-head"><span class="nomor">5</span><span class="badge esai">Kombinasi Matriks + Polinomial</span></div>
+    <p class="soal-teks">Diketahui matriks A = <span class="mat"><i>x</i><i>1</i><i>2</i><i>x + 1</i></span>.
+      Sisa pembagian suku banyak <b>P(x) = x³ − 2x² + x + 2</b> oleh <b>(x − 2)</b> sama dengan <b>det(A)</b>.
+      Jika x₁ dan x₂ adalah nilai-nilai x yang memenuhi dengan <b>x₁ &gt; x₂</b>, tentukan nilai <b>x₁ − x₂</b>.</p>
+    <p class="petunjuk-esai">Tuliskan jawaban akhir berupa bilangan bulat, misalnya: 7</p>
+    <textarea data-id="5" aria-label="Jawaban esai soal 5" placeholder="Tulis langkah pengerjaan dan jawaban akhir di sini…"></textarea>
+    <div class="nilai" id="hasil-esai-5"></div>
+    <div class="pembahasan" id="bahas-esai-5">
+      <h4>Pembahasan</h4>
+      <p><b>Langkah 1 (Polinomial).</b> Sisa P(x) dibagi (x − 2) adalah P(2) = 8 − 8 + 2 + 2 = 4.</p>
+      <p><b>Langkah 2 (Matriks).</b> det(A) = x(x + 1) − (1)(2) = x² + x − 2.</p>
+      <p><b>Langkah 3 (Persamaan).</b> x² + x − 2 = 4 ⟹ x² + x − 6 = 0 ⟹ (x + 3)(x − 2) = 0 ⟹ x = −3 atau x = 2.</p>
+      <p>Karena x₁ &gt; x₂, maka x₁ = 2 dan x₂ = −3.</p>
+      <p>x₁ − x₂ = 2 − (−3) = <b>5</b>.</p>
+      <p class="kunci">Jawaban: 5</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>Paket Soal Matematika Lanjut Kelas XI &middot; Polinomial &middot; Matriks &middot; Trigonometri Segitiga &middot; Total 70 poin (dinormalisasi ke 100)</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var KEY = 'soal_mat11_lanjut_v1';
+  var KUNCI = {
+    pg:   {1:'C',2:'A',3:'D',4:'A',5:'B',6:'C',7:'D',8:'B',9:'A',10:'C',11:'D',12:'A',13:'B',14:'C',15:'D'},
+    bs:   {1:'B',2:'S',3:'B',4:'S',5:'B',6:'S',7:'B',8:'S',9:'B',10:'S'},
+    esai: {1:'4',2:'-3',3:'14',4:'6',5:'5'}
+  };
+  var N_PG = 15, N_BS = 10, N_ESAI = 5;
+
+  var state = { pg:{}, bs:{}, esai:{} };
+
+  /* ---------- penyimpanan ---------- */
+  function simpan(){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+  }
+  function muat(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw){
+        var p = JSON.parse(raw);
+        state = { pg: p.pg || {}, bs: p.bs || {}, esai: p.esai || {} };
+      }
+    } catch(e){ state = { pg:{}, bs:{}, esai:{} }; }
+  }
+
+  /* ---------- normalisasi & pencocokan esai ---------- */
+  function norm(t){
+    return String(t == null ? '' : t)
+      .toLowerCase()
+      .replace(/akar/g, '√')
+      .replace(/[\u2013\u2014\u2212]/g, '-')
+      .replace(/\s+/g, '')
+      .replace(/,/g, '.');
+  }
+  function cocok(teks, kunci){
+    var t = norm(teks), k = norm(kunci);
+    if (!t) return false;
+    if (t === k) return true;
+    try {
+      var esc = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp('(?<!\\d)' + esc + '(?!\\d)').test(t);
+    } catch(e){
+      return t.indexOf(k) !== -1;
+    }
+  }
+
+  /* ---------- pemulihan tampilan ---------- */
+  function pulihkan(){
+    Object.keys(state.pg).forEach(function(id){
+      var v = state.pg[id];
+      document.querySelectorAll('.opsi-btn[data-id="' + id + '"]').forEach(function(b){
+        b.setAttribute('aria-checked', b.dataset.opsi === v ? 'true' : 'false');
+      });
+    });
+    Object.keys(state.bs).forEach(function(id){
+      var v = state.bs[id];
+      document.querySelectorAll('.bs-btn[data-id="' + id + '"]').forEach(function(b){
+        b.setAttribute('aria-pressed', b.dataset.val === v ? 'true' : 'false');
+      });
+    });
+    Object.keys(state.esai).forEach(function(id){
+      var ta = document.querySelector('textarea[data-id="' + id + '"]');
+      if (ta) ta.value = state.esai[id];
+    });
+  }
+
+  /* ---------- interaksi PG ---------- */
+  document.querySelectorAll('.opsi-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.dataset.id;
+      state.pg[id] = btn.dataset.opsi;
+      simpan();
+      document.querySelectorAll('.opsi-btn[data-id="' + id + '"]').forEach(function(b){
+        b.setAttribute('aria-checked', b === btn ? 'true' : 'false');
+      });
+    });
+  });
+
+  /* ---------- interaksi B/S ---------- */
+  document.querySelectorAll('.bs-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.dataset.id;
+      state.bs[id] = btn.dataset.val;
+      simpan();
+      document.querySelectorAll('.bs-btn[data-id="' + id + '"]').forEach(function(b){
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+    });
+  });
+
+  /* ---------- interaksi Esai ---------- */
+  document.querySelectorAll('textarea[data-id]').forEach(function(ta){
+    ta.addEventListener('input', function(){
+      state.esai[ta.dataset.id] = ta.value;
+      simpan();
+    });
+  });
+
+  /* ---------- Cek Jawaban ---------- */
+  function setNilai(el, tipe, teks){
+    el.className = 'nilai ' + tipe;
+    el.textContent = teks;
+  }
+
+  function cekJawaban(){
+    var skorPG = 0, skorBS = 0, skorEsai = 0;
+    var i, jw, kotak;
+
+    /* Pilihan Ganda */
+    for (i = 1; i <= N_PG; i++){
+      kotak = document.getElementById('hasil-pg-' + i);
+      jw = state.pg[i];
+      if (!jw){
+        setNilai(kotak, 'info', '• Belum dijawab — kunci: ' + KUNCI.pg[i]);
+      } else if (jw === KUNCI.pg[i]){
+        skorPG += 2;
+        setNilai(kotak, 'benar', '✔ Benar (+2 poin)');
+      } else {
+        setNilai(kotak, 'salah', '✘ Salah — jawaban benar: ' + KUNCI.pg[i]);
+      }
+    }
+
+    /* Benar / Salah */
+    for (i = 1; i <= N_BS; i++){
+      kotak = document.getElementById('hasil-bs-' + i);
+      jw = state.bs[i];
+      if (!jw){
+        setNilai(kotak, 'info', '• Belum dijawab — kunci: ' + (KUNCI.bs[i] === 'B' ? 'BENAR' : 'SALAH'));
+      } else if (jw === KUNCI.bs[i]){
+        skorBS += 1;
+        setNilai(kotak, 'benar', '✔ Benar (+1 poin)');
+      } else {
+        setNilai(kotak, 'salah', '✘ Salah — jawaban benar: ' + (KUNCI.bs[i] === 'B' ? 'BENAR' : 'SALAH'));
+      }
+    }
+
+    /* Esai */
+    for (i = 1; i <= N_ESAI; i++){
+      kotak = document.getElementById('hasil-esai-' + i);
+      jw = state.esai[i] || '';
+      if (!jw.trim()){
+        setNilai(kotak, 'info', '• Belum dijawab — jawaban benar: ' + KUNCI.esai[i]);
+      } else if (cocok(jw, KUNCI.esai[i])){
+        skorEsai += 6;
+        setNilai(kotak, 'benar', '✔ Benar (+6 poin)');
+      } else {
+        setNilai(kotak, 'salah', '✘ Belum tepat — jawaban benar: ' + KUNCI.esai[i]);
+      }
+    }
+
+    /* Skor total */
+    var poin = skorPG + skorBS + skorEsai;
+    var nilai = Math.round(poin / 70 * 100);
+    document.getElementById('skorTotal').textContent = nilai;
+    document.getElementById('skorSub').textContent =
+      nilai >= 85 ? 'Sangat baik — penguasaan materi sudah kuat.' :
+      nilai >= 70 ? 'Baik — perbaiki bagian yang masih lemah.' :
+      nilai >= 55 ? 'Cukup — ulangi pembahasan pada soal yang salah.' :
+                    'Perlu bimbingan — pelajari kembali konsep dasar tiap bab.';
+    document.getElementById('skorPG').textContent   = skorPG   + ' / 30';
+    document.getElementById('skorBS').textContent   = skorBS   + ' / 10';
+    document.getElementById('skorEsai').textContent = skorEsai + ' / 30';
+    document.getElementById('skorPoin').textContent = poin     + ' / 70';
+
+    var panel = document.getElementById('panelSkor');
+    panel.classList.add('tampil');
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ---------- Tampilkan Pembahasan ---------- */
+  var modeBahas = false;
+  function toggleBahas(){
+    modeBahas = !modeBahas;
+    document.querySelectorAll('.pembahasan').forEach(function(p){
+      p.classList.toggle('tampil', modeBahas);
+    });
+    var b = document.getElementById('btnBahas');
+    b.textContent = modeBahas ? '📕 Sembunyikan Pembahasan' : '📖 Tampilkan Pembahasan';
+    b.setAttribute('aria-expanded', modeBahas ? 'true' : 'false');
+  }
+
+  /* ---------- Reset ---------- */
+  function resetSemua(){
+    if (!window.confirm('Hapus semua jawaban dan mulai dari awal?')) return;
+    state = { pg:{}, bs:{}, esai:{} };
+    try { localStorage.removeItem(KEY); } catch(e){}
+
+    document.querySelectorAll('.opsi-btn').forEach(function(b){ b.setAttribute('aria-checked','false'); });
+    document.querySelectorAll('.bs-btn').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+    document.querySelectorAll('textarea[data-id]').forEach(function(t){ t.value = ''; });
+    document.querySelectorAll('.nilai').forEach(function(n){ n.className = 'nilai'; n.textContent = ''; });
+    document.getElementById('panelSkor').classList.remove('tampil');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ---------- tombol ---------- */
+  document.getElementById('btnCek').addEventListener('click', cekJawaban);
+  document.getElementById('btnBahas').addEventListener('click', toggleBahas);
+  document.getElementById('btnReset').addEventListener('click', resetSemua);
+
+  /* ---------- inisialisasi ---------- */
+  muat();
+  pulihkan();
+})();
+</script>
+</body>
+</html>
